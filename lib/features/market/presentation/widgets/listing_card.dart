@@ -41,10 +41,10 @@ class ListingCard extends StatelessWidget {
                     placeholder: (context, url) => const Center(child: CircularProgressIndicator()),
                     errorWidget: (context, url, error) => const Icon(Icons.image_not_supported, size: 50, color: Colors.grey),
                   ),
-                  // Fotoğraf üzerine ufak bir "Durum" etiketi (Örn: Yıpranmış)
+                  // Fotoğraf üzerine ufak bir "Durum" etiketi
                   Positioned(
-                    top: 16,
-                    left: 16,
+                    top: 12,
+                    left: 12,
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                       decoration: BoxDecoration(
@@ -53,7 +53,7 @@ class ListingCard extends StatelessWidget {
                       ),
                       child: Text(
                         product.condition > 0.8 ? 'Sıfır Gibi' : product.condition > 0.5 ? 'İyi Durumda' : 'Yıpranmış',
-                        style: GoogleFonts.inter(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold),
+                        style: GoogleFonts.inter(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold),
                       ),
                     ),
                   ),
@@ -65,7 +65,8 @@ class ListingCard extends StatelessWidget {
             Expanded(
               flex: 2, // Kartın %40'ı bilgiler
               child: Padding(
-                padding: const EdgeInsets.all(20.0),
+                // YUKARIDAN-AŞAĞIDAN TAŞMAYI ÖNLEMEK İÇİN PADDING DÜŞÜRÜLDÜ
+                padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -73,13 +74,13 @@ class ListingCard extends StatelessWidget {
                     Text(
                       '₺${product.askingPrice.toStringAsFixed(0)}',
                       style: GoogleFonts.inter(
-                        color: const Color(0xFFE53935), // Dikkat çekici bir kırmızı/turuncu
-                        fontSize: 28,
+                        color: const Color(0xFFE53935), 
+                        fontSize: 24, // Ufak bir boyut optimizasyonu
                         fontWeight: FontWeight.w900,
                         letterSpacing: -0.5,
                       ),
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 4), // Boşluk daraltıldı
                     
                     // İlan Başlığı
                     Expanded(
@@ -87,29 +88,31 @@ class ListingCard extends StatelessWidget {
                         product.title,
                         style: GoogleFonts.inter(
                           color: Colors.black87,
-                          fontSize: 18,
+                          fontSize: 16,
                           fontWeight: FontWeight.w600,
                         ),
                         maxLines: 2,
-                        minFontSize: 14,
+                        minFontSize: 12,
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
                     
-                    const Divider(height: 24, thickness: 1, color: Color(0xFFEEEEEE)),
+                    // Divider'ın dikey alanı 24'ten 12'ye düşürüldü
+                    const Divider(height: 12, thickness: 1, color: Color(0xFFEEEEEE)),
                     
                     // Satıcı ve Konum
                     Row(
                       children: [
                         CircleAvatar(
-                          radius: 16,
+                          radius: 14, // 16'dan 14'e çekildi
                           backgroundColor: Colors.blue.shade50,
-                          child: const Icon(Icons.person, size: 18, color: Colors.blue),
+                          child: const Icon(Icons.person, size: 16, color: Colors.blue),
                         ),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min, // Ekstra güvenlik: Sadece gerektiği kadar yer kapla
                             children: [
                               Text(
                                 product.sellerName,
@@ -136,12 +139,12 @@ class ListingCard extends StatelessWidget {
                         ),
                         // Pazarlık Butonu İpucu
                         Container(
-                          padding: const EdgeInsets.all(8),
+                          padding: const EdgeInsets.all(6), // 8'den 6'ya düşürüldü
                           decoration: BoxDecoration(
                             color: Colors.green.shade50,
                             shape: BoxShape.circle,
                           ),
-                          child: const Icon(Icons.handshake, color: Colors.green, size: 20),
+                          child: const Icon(Icons.handshake, color: Colors.green, size: 16), // 20'den 16'ya
                         ),
                       ],
                     ),
